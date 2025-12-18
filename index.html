@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Сума чисел</title>
+</head>
+<body>
+
+    <input class="num" type="text" placeholder="число">
+    <input class="num" type="text" placeholder="число">
+    <input class="num" type="text" placeholder="число">
+
+    <button id="task">Enter</button>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById('task').addEventListener('click', function () {
+            const inputs = document.querySelectorAll('.num');
+            let sum = 0;
+
+            inputs.forEach(input => {
+                const value = parseFloat(input.value);
+                if (!isNaN(value)) {
+                    sum += value;
+                }
+            });
+
+            document.getElementById('result').textContent = sum;
+        });
+    </script>
+
+</body>
+</html>
